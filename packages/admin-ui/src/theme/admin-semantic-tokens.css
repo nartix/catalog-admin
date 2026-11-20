@@ -1,0 +1,66 @@
+:root {
+  --catalog-admin-color-page-bg: var(--mantine-color-adminNeutral-0);
+  --catalog-admin-color-shell-bg: var(--mantine-color-white);
+  --catalog-admin-color-surface: var(--mantine-color-white);
+  --catalog-admin-color-surface-elevated: var(--mantine-color-white);
+  --catalog-admin-color-border-subtle: var(--mantine-color-adminNeutral-2);
+  --catalog-admin-color-text-primary: var(--mantine-color-adminNeutral-8);
+  --catalog-admin-color-text-secondary: var(--mantine-color-adminNeutral-5);
+  --catalog-admin-color-text-link: var(--mantine-color-adminBlue-7);
+  --catalog-admin-color-success: var(--mantine-color-green-7);
+  --catalog-admin-color-warning: var(--mantine-color-yellow-8);
+  --catalog-admin-color-danger: var(--mantine-color-red-7);
+  --catalog-admin-color-focus-ring: var(--mantine-color-adminBlue-6);
+  --catalog-admin-color-table-header-bg: var(--mantine-color-adminNeutral-1);
+  --catalog-admin-color-table-row-hover: var(--mantine-color-adminBlue-0);
+  --catalog-admin-color-breadcrumb-link: var(--mantine-color-adminBlue-7);
+  --catalog-admin-color-breadcrumb-current: var(--mantine-color-adminNeutral-8);
+}
+
+[data-mantine-color-scheme="dark"] {
+  --catalog-admin-color-page-bg: var(--mantine-color-adminNeutral-9);
+  --catalog-admin-color-shell-bg: var(--mantine-color-adminNeutral-8);
+  --catalog-admin-color-surface: var(--mantine-color-adminNeutral-8);
+  --catalog-admin-color-surface-elevated: var(--mantine-color-adminNeutral-7);
+  --catalog-admin-color-border-subtle: var(--mantine-color-adminNeutral-6);
+  --catalog-admin-color-text-primary: var(--mantine-color-adminNeutral-0);
+  --catalog-admin-color-text-secondary: var(--mantine-color-adminNeutral-3);
+  --catalog-admin-color-text-link: var(--mantine-color-adminBlue-3);
+  --catalog-admin-color-success: var(--mantine-color-green-4);
+  --catalog-admin-color-warning: var(--mantine-color-yellow-4);
+  --catalog-admin-color-danger: var(--mantine-color-red-4);
+  --catalog-admin-color-focus-ring: var(--mantine-color-adminBlue-4);
+  --catalog-admin-color-table-header-bg: var(--mantine-color-adminNeutral-7);
+  --catalog-admin-color-table-row-hover: var(--mantine-color-adminNeutral-7);
+  --catalog-admin-color-breadcrumb-link: var(--mantine-color-adminBlue-3);
+  --catalog-admin-color-breadcrumb-current: var(--mantine-color-adminNeutral-0);
+}
+
+:where(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [role="button"],
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: 2px solid var(--catalog-admin-color-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  :where(
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [role="button"],
+    [tabindex]:not([tabindex="-1"])
+  ):focus-visible {
+    outline-color: CanvasText;
+  }
+}

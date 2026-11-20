@@ -1,0 +1,72 @@
+:root {
+  --catalog-color-page-bg: var(--mantine-color-body);
+  --catalog-color-surface: var(--mantine-color-white);
+  --catalog-color-surface-elevated: var(--mantine-color-white);
+  --catalog-color-border-subtle: var(--mantine-color-gray-3);
+  --catalog-color-text-primary: var(--mantine-color-gray-9);
+  --catalog-color-text-secondary: var(--mantine-color-gray-7);
+  --catalog-color-text-link: var(--mantine-primary-color-filled);
+  --catalog-color-price: var(--mantine-color-green-8);
+  --catalog-color-price-sale: var(--mantine-color-red-7);
+  --catalog-color-discount: var(--catalog-color-price-sale);
+  --catalog-color-merchant: var(--mantine-color-blue-7);
+  --catalog-color-rating: var(--mantine-color-orange-8);
+  --catalog-color-stock-in: var(--mantine-color-green-7);
+  --catalog-color-stock-low: var(--mantine-color-orange-8);
+  --catalog-color-stock-out: var(--mantine-color-red-7);
+  --catalog-color-success: var(--mantine-color-green-7);
+  --catalog-color-warning: var(--mantine-color-orange-8);
+  --catalog-color-danger: var(--mantine-color-red-7);
+  --catalog-color-focus-ring: var(--mantine-primary-color-filled);
+}
+
+[data-mantine-color-scheme="dark"] {
+  --catalog-color-page-bg: var(--mantine-color-body);
+  --catalog-color-surface: var(--mantine-color-dark-7);
+  --catalog-color-surface-elevated: var(--mantine-color-dark-6);
+  --catalog-color-border-subtle: var(--mantine-color-dark-4);
+  --catalog-color-text-primary: var(--mantine-color-gray-0);
+  --catalog-color-text-secondary: var(--mantine-color-dark-1);
+  --catalog-color-text-link: var(--mantine-primary-color-4);
+  --catalog-color-price: var(--mantine-color-green-4);
+  --catalog-color-price-sale: var(--mantine-color-red-4);
+  --catalog-color-discount: var(--catalog-color-price-sale);
+  --catalog-color-merchant: var(--mantine-color-blue-4);
+  --catalog-color-rating: var(--mantine-color-yellow-4);
+  --catalog-color-stock-in: var(--mantine-color-green-4);
+  --catalog-color-stock-low: var(--mantine-color-yellow-4);
+  --catalog-color-stock-out: var(--mantine-color-red-4);
+  --catalog-color-success: var(--mantine-color-green-4);
+  --catalog-color-warning: var(--mantine-color-yellow-4);
+  --catalog-color-danger: var(--mantine-color-red-4);
+  --catalog-color-focus-ring: var(--mantine-primary-color-4);
+}
+
+:where(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [role="button"],
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: 2px solid var(--catalog-color-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  :where(
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [role="button"],
+    [tabindex]:not([tabindex="-1"])
+  ):focus-visible {
+    outline-color: CanvasText;
+  }
+}
