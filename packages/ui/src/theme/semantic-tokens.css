@@ -1,4 +1,7 @@
+/* Admin forms and portal-rendered controls share these field surfaces. */
 :root {
+  --catalog-admin-field-bg-dark: #10171f;
+  --catalog-admin-field-bg: #fafcfe;
   --catalog-color-page-bg: var(--mantine-color-body);
   --catalog-color-surface: var(--mantine-color-white);
   --catalog-color-surface-elevated: var(--mantine-color-white);
@@ -21,6 +24,7 @@
 }
 
 [data-mantine-color-scheme="dark"] {
+  --catalog-admin-field-bg: var(--catalog-admin-field-bg-dark);
   --catalog-color-page-bg: var(--mantine-color-body);
   --catalog-color-surface: var(--mantine-color-dark-7);
   --catalog-color-surface-elevated: var(--mantine-color-dark-6);

@@ -1,0 +1,3 @@
+.input[data-variant="default"] {
+  --input-bg: var(--catalog-admin-field-bg);
+}
