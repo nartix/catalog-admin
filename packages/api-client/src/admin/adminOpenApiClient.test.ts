@@ -1,9 +1,33 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createAdminOpenApiClient } from "./adminOpenApiClient";
 import { clearAdminCsrfCache } from "./adminFetch";
 
 const baseUrl = "https://spring.test/prefix";
 describe("generated admin client", () => {
+  it("omits the session GET body even when Request exposes an empty stream", async () => {
+    const body = vi.spyOn(Request.prototype, "body", "get").mockReturnValue(
+      new ReadableStream<Uint8Array<ArrayBuffer>>({
+        start(controller) {
+          controller.close();
+        },
+      }),
+    );
+    try {
+      const fetcher = vi.fn<typeof fetch>(async () =>
+        Response.json({ code: "UNAUTHENTICATED" }, { status: 401 }),
+      );
+      const client = createAdminOpenApiClient({ baseUrl, fetcher });
+      await expect(client.GET("/api/v1/admin/auth/me")).rejects.toMatchObject({
+        status: 401,
+      });
+      const init = fetcher.mock.calls[0]![1];
+      expect(init).toMatchObject({ method: "GET", credentials: "include" });
+      expect(init).not.toHaveProperty("body");
+    } finally {
+      body.mockRestore();
+    }
+  });
+
   it("serializes generated parameters, includes cookies and obtains fresh CSRF for every write", async () => {
     clearAdminCsrfCache();
     const calls: { url: string; init?: RequestInit }[] = [];
