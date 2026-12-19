@@ -101,7 +101,13 @@ export function createAdminOpenApiClient(options: AdminOpenApiClientOptions) {
       const path = assertAdminPath(
         url.pathname.slice(basePath.length) + url.search,
       );
-      const body = request.body === null ? undefined : await request.text();
+      // Reading an empty stream yields "", which fetch rejects on GET and HEAD.
+      const body =
+        request.method === "GET" ||
+        request.method === "HEAD" ||
+        request.body === null
+          ? undefined
+          : await request.text();
       throwIfRequestAborted(request.signal);
       return requestAdminResponse(path, {
         baseUrl: base,
